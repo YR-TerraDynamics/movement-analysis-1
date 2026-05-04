@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>index</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="index_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-1861bbae5b71fe29aff8c5472363b160.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="index_files/libs/quarto-diagram/mermaid.min.js"></script>
+<script src="index_files/libs/quarto-diagram/mermaid-init.js"></script>
+<link href="index_files/libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#preprocessing" id="toc-preprocessing" class="nav-link" data-scroll-target="#preprocessing">Preprocessing</a>
+  <ul class="collapse">
+  <li><a href="#loading-packagages-and-data" id="toc-loading-packagages-and-data" class="nav-link" data-scroll-target="#loading-packagages-and-data">Loading packagages and data</a></li>
+  <li><a href="#data-visualisation" id="toc-data-visualisation" class="nav-link" data-scroll-target="#data-visualisation">Data visualisation</a></li>
+  <li><a href="#feature-engineering" id="toc-feature-engineering" class="nav-link" data-scroll-target="#feature-engineering">Feature engineering</a>
+  <ul class="collapse">
+  <li><a href="#basic-movement-features" id="toc-basic-movement-features" class="nav-link" data-scroll-target="#basic-movement-features">Basic movement features</a></li>
+  <li><a href="#movement-direction" id="toc-movement-direction" class="nav-link" data-scroll-target="#movement-direction">Movement direction</a></li>
+  <li><a href="#rolling-movement-patterns" id="toc-rolling-movement-patterns" class="nav-link" data-scroll-target="#rolling-movement-patterns">Rolling movement patterns</a></li>
+  <li><a href="#acceleration-patterns" id="toc-acceleration-patterns" class="nav-link" data-scroll-target="#acceleration-patterns">Acceleration patterns</a></li>
+  <li><a href="#trajectory-shape" id="toc-trajectory-shape" class="nav-link" data-scroll-target="#trajectory-shape">Trajectory shape</a></li>
+  <li><a href="#directional-smoothing" id="toc-directional-smoothing" class="nav-link" data-scroll-target="#directional-smoothing">Directional smoothing</a></li>
+  <li><a href="#stopping-behaviour" id="toc-stopping-behaviour" class="nav-link" data-scroll-target="#stopping-behaviour">Stopping behaviour</a></li>
+  <li><a href="#exporting-the-dataset" id="toc-exporting-the-dataset" class="nav-link" data-scroll-target="#exporting-the-dataset">Exporting the dataset</a></li>
+  <li><a href="#feature-overview-and-sanity-checks" id="toc-feature-overview-and-sanity-checks" class="nav-link" data-scroll-target="#feature-overview-and-sanity-checks">Feature overview and sanity checks</a></li>
+  </ul></li>
+  <li><a href="#baseline-reference" id="toc-baseline-reference" class="nav-link" data-scroll-target="#baseline-reference">Baseline reference</a>
+  <ul class="collapse">
+  <li><a href="#simple-weighted-predictor" id="toc-simple-weighted-predictor" class="nav-link" data-scroll-target="#simple-weighted-predictor">Simple weighted predictor</a></li>
+  <li><a href="#machine-learning-modelling" id="toc-machine-learning-modelling" class="nav-link" data-scroll-target="#machine-learning-modelling">Machine Learning modelling</a></li>
+  <li><a href="#random-forest-baseline-model" id="toc-random-forest-baseline-model" class="nav-link" data-scroll-target="#random-forest-baseline-model">Random Forest baseline model</a></li>
+  <li><a href="#evaluation" id="toc-evaluation" class="nav-link" data-scroll-target="#evaluation">Evaluation</a></li>
+  </ul></li>
+  <li><a href="#neural-network" id="toc-neural-network" class="nav-link" data-scroll-target="#neural-network">Neural network</a>
+  <ul class="collapse">
+  <li><a href="#feature-sets-hyperparameter-search-workflow" id="toc-feature-sets-hyperparameter-search-workflow" class="nav-link" data-scroll-target="#feature-sets-hyperparameter-search-workflow">Feature sets + hyperparameter search workflow</a></li>
+  <li><a href="#experiment-monitoring-dashboard" id="toc-experiment-monitoring-dashboard" class="nav-link" data-scroll-target="#experiment-monitoring-dashboard">Experiment monitoring dashboard</a></li>
+  <li><a href="#building-and-training-the-model" id="toc-building-and-training-the-model" class="nav-link" data-scroll-target="#building-and-training-the-model">Building and training the model</a></li>
+  <li><a href="#exporting-model-results-and-training-history" id="toc-exporting-model-results-and-training-history" class="nav-link" data-scroll-target="#exporting-model-results-and-training-history">Exporting model results and training history</a></li>
+  <li><a href="#inspecting-the-final-results" id="toc-inspecting-the-final-results" class="nav-link" data-scroll-target="#inspecting-the-final-results">Inspecting the final results</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#discussion-and-reflection" id="toc-discussion-and-reflection" class="nav-link" data-scroll-target="#discussion-and-reflection">Discussion and Reflection</a>
+  <ul class="collapse">
+  <li><a href="#reflection" id="toc-reflection" class="nav-link" data-scroll-target="#reflection">Reflection</a></li>
+  <li><a href="#possible-improvements" id="toc-possible-improvements" class="nav-link" data-scroll-target="#possible-improvements">Possible improvements</a></li>
+  <li><a href="#final-interpretation" id="toc-final-interpretation" class="nav-link" data-scroll-target="#final-interpretation">Final interpretation</a></li>
+  <li><a href="#use-of-ai-tools" id="toc-use-of-ai-tools" class="nav-link" data-scroll-target="#use-of-ai-tools">Use of AI tools</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+
+
+
+<div style="display: flex; align-items: center; margin-bottom: 20px;">
+<img src="images/logo.png" style="width: 250px; margin-right: 20px;">
+<h1 style="margin: 0;">
+Solution for Movement Analysis 1
+</h1>
+</div>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>In this project I will work with the GeoLife dataset (Zheng et al., 2011), which contains GPS trajectory data collected from 182 users over more than three years. Each trajectory is made up of time-stamped geographic points (latitude, longitude, and altitude) and represents real human movement in daily life, such as commuting, walking, cycling, or using public transport.</p>
+<p>For this task I will focus on a labeled subset of the dataset from 73 users, where each trajectory segment already has a transportation mode assigned (for example walking, bike, car, bus, subway, or train). The goal is to build a model that can predict the transportation mode of a sample point based on movement patterns extracted from the GPS data.</p>
+<p>To do this, I will first preprocess the raw trajectory data into a set of usable movement features. These features will then be used as input for different machine learning models.</p>
+<p>After feature engineering, I will compare different modelling approaches. I start with baseline models such as Random Forest and XGBoost, including a weighted baseline to handle class imbalance. Then I will build a neural network and test different feature sets and hyperparameters to improve performance.</p>
+</section>
+<section id="preprocessing" class="level1">
+<h1>Preprocessing</h1>
+<section id="loading-packagages-and-data" class="level2">
+<h2 class="anchored" data-anchor-id="loading-packagages-and-data">Loading packagages and data</h2>
+<p>I first load the required R libraries that I need for working with spatial data and data manipulation. Since the dataset is stored as GPS trajectories, I use <code>sf</code> to handle spatial objects and <code>dplyr</code> for general data processing.</p>
+<p>After that, I inspect the structure of the GeoPackage file to see which data layers are available.</p>
+<p>Then I load the dataset by splitting it into the provided subsets: training, testing, and validation. While loading each part, I also add a column that keeps track of where each sample comes from.</p>
+<p>Finally, I combine all subsets into one full dataset so that I can apply feature engineering in a consistent way across all data.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(forcats)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(zoo)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(corrplot)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(caret)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(jsonlite)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># List layers in the geopackage</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">st_layers</span>(<span class="st">"tracks_1.gpkg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Driver: GPKG 
+Available layers:
+  layer_name geometry_type features fields              crs_name
+1   training         Point   501432      5 WGS 84 / UTM zone 50N
+2    testing         Point   262851      5 WGS 84 / UTM zone 50N
+3 validation         Point   240449      4 WGS 84 / UTM zone 50N</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load data</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>training_dataset <span class="ot">&lt;-</span> <span class="fu">read_sf</span>(<span class="st">"tracks_1.gpkg"</span>, <span class="at">layer =</span> <span class="st">"training"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">data =</span> <span class="st">"training"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>testing_dataset <span class="ot">&lt;-</span> <span class="fu">read_sf</span>(<span class="st">"tracks_1.gpkg"</span>, <span class="at">layer =</span> <span class="st">"testing"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">data =</span> <span class="st">"testing"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>validation_dataset <span class="ot">&lt;-</span> <span class="fu">read_sf</span>(<span class="st">"tracks_1.gpkg"</span>, <span class="at">layer =</span> <span class="st">"validation"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">data =</span> <span class="st">"validation"</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a complete dataset</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>full_dataset <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(training_dataset, testing_dataset, validation_dataset)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="data-visualisation" class="level2">
+<h2 class="anchored" data-anchor-id="data-visualisation">Data visualisation</h2>
+<p>Before starting with feature engineering, I quickly visualise the raw GPS trajectories to get a better intuition for what the data actually looks like. Since the dataset contains spatial information, I plot the points on a map.</p>
+<p>This helps me see how the trajectories are, how they are distributed geographically, and whether there are any obvious patterns or noise in the data. It is mainly a sanity check to make sure the data looks reasonable before I start transforming it into features for modelling.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>full_dataset <span class="sc">|&gt;</span> </span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>() <span class="sc">+</span> </span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_dots</span>() <span class="sc">+</span> </span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_basemap</span>(<span class="st">"CartoDB.Positron"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/visualizing-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="feature-engineering" class="level2">
+<h2 class="anchored" data-anchor-id="feature-engineering">Feature engineering</h2>
+<section id="basic-movement-features" class="level3">
+<h3 class="anchored" data-anchor-id="basic-movement-features">Basic movement features</h3>
+<p>In this step, I start transforming the raw GPS points into meaningful movement features that describe how a person is moving over time.</p>
+<p>First, I calculate the step length, which is the distance between consecutive GPS points within the same trajectory. Then I compute the time difference between these points (timelag). Using these two values, I derive the speed as distance over time.</p>
+<p>After that, I calculate acceleration by looking at how the speed changes between consecutive points. All of these calculations are done separately for each trajectory (track_id), so that movements are not mixed between different users or trips.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Basic point features</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>full_dataset <span class="ot">&lt;-</span> full_dataset <span class="sc">|&gt;</span> </span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">steplength =</span> <span class="fu">as.numeric</span>(<span class="fu">st_distance</span>(<span class="fu">lead</span>(geom), geom, <span class="at">by_element =</span> <span class="cn">TRUE</span>)),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">timelag =</span> <span class="fu">as.numeric</span>(<span class="fu">difftime</span>(<span class="fu">lead</span>(datetime), datetime, <span class="at">units =</span> <span class="st">"secs"</span>)),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">speed =</span> steplength <span class="sc">/</span> timelag,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">acceleration =</span> (<span class="fu">lead</span>(speed) <span class="sc">-</span> speed) <span class="sc">/</span> timelag,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> track_id</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="movement-direction" class="level3">
+<h3 class="anchored" data-anchor-id="movement-direction">Movement direction</h3>
+<p>Next, I extract additional information from the spatial coordinates by converting the geometry into simple x and y values. This makes it easier to work with the direction of movement mathematically.</p>
+<p>Using these coordinates, I compute how the movement direction changes over time. I do this by comparing the direction from the previous point to the current one, and from the current point to the next one. From these vectors, I calculate the turning angle, which describes how sharply the movement path changes at each point.</p>
+<p>This feature is useful because different transport modes tend to behave differently in terms of direction changes. For example, walking or cycling usually involves more frequent turns, while trains or buses tend to follow more consistent paths.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>full_dataset <span class="ot">&lt;-</span> full_dataset <span class="sc">|&gt;</span> </span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">st_coordinates</span>(geom)[,<span class="dv">1</span>],</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="fu">st_coordinates</span>(geom)[,<span class="dv">2</span>],</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> track_id</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">dx1 =</span> x <span class="sc">-</span> <span class="fu">lag</span>(x),</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">dy1 =</span> y <span class="sc">-</span> <span class="fu">lag</span>(y),</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">dx2 =</span> <span class="fu">lead</span>(x) <span class="sc">-</span> x,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">dy2 =</span> <span class="fu">lead</span>(y) <span class="sc">-</span> y,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># angle between vectors</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">turning_angle =</span> <span class="fu">acos</span>(</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>      (dx1 <span class="sc">*</span> dx2 <span class="sc">+</span> dy1 <span class="sc">*</span> dy2) <span class="sc">/</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>      (<span class="fu">sqrt</span>(dx1<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> dy1<span class="sc">^</span><span class="dv">2</span>) <span class="sc">*</span> <span class="fu">sqrt</span>(dx2<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> dy2<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> track_id</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="rolling-movement-patterns" class="level3">
+<h3 class="anchored" data-anchor-id="rolling-movement-patterns">Rolling movement patterns</h3>
+<p>In this step, I try to capture longer-term movement behaviour instead of only looking at single points. For this, I first make sure that all data is correctly ordered within each trajectory by sorting it by time. A very important point here is that all rolling features are computed within each trajectory segment, so that information is not mixed between different trips or users. This avoids introducing artificial patterns that could come from combining unrelated parts of the data.</p>
+<p>Then I compute rolling statistics over the speed feature. This means I calculate average speed and variability of speed over different window sizes (for example 2, 5, 10, 20, 50, and 100 points). I also compute the standard deviation of speed for some of these windows.</p>
+<p>The idea behind these features is to capture how movement evolves over time. For example, walking tends to have more irregular speed patterns, while trains or cars often show more stable movement over longer periods.</p>
+<p>I reason that it is okay to compute these features at a per-point level, because I am not summarising whole segments. Instead, each value still represents the state at a specific point in time, but enriched with information from the recent past. This helps the model learn temporal context without losing the original sequence structure. And it should not violate the boundaries of the exercise.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Different rolling windows for speed</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>full_dataset <span class="ot">&lt;-</span> full_dataset <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(track_id, datetime) <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">speed_roll_mean_2  =</span> <span class="fu">rollapply</span>(speed, <span class="dv">2</span>,  mean, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">speed_roll_mean_5  =</span> <span class="fu">rollapply</span>(speed, <span class="dv">5</span>,  mean, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">speed_roll_mean_10 =</span> <span class="fu">rollapply</span>(speed, <span class="dv">10</span>, mean, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">speed_roll_mean_20 =</span> <span class="fu">rollapply</span>(speed, <span class="dv">20</span>, mean, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">speed_roll_mean_50 =</span> <span class="fu">rollapply</span>(speed, <span class="dv">50</span>, mean, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">speed_roll_mean_100 =</span> <span class="fu">rollapply</span>(speed, <span class="dv">100</span>, mean, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">speed_roll_sd_5  =</span> <span class="fu">rollapply</span>(speed, <span class="dv">5</span>,  sd, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">speed_roll_sd_10 =</span> <span class="fu">rollapply</span>(speed, <span class="dv">10</span>, sd, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">speed_roll_sd_20 =</span> <span class="fu">rollapply</span>(speed, <span class="dv">20</span>, sd, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a> <span class="at">.by =</span> track_id</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="acceleration-patterns" class="level3">
+<h3 class="anchored" data-anchor-id="acceleration-patterns">Acceleration patterns</h3>
+<p>In addition to speed, I also compute rolling statistics for acceleration. This is done in the same way as before, using different window sizes to capture short- and longer-term changes in movement behaviour. The idea is the same as for speed. These features should mainly help to describe how smooth or abrupt the changes in movement are over time.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Different rolling windows for acceleration</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>full_dataset <span class="ot">&lt;-</span> full_dataset <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(track_id, datetime) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">acc_roll_mean_5  =</span> <span class="fu">rollapply</span>(acceleration, <span class="dv">5</span>,  mean, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">acc_roll_mean_10 =</span> <span class="fu">rollapply</span>(acceleration, <span class="dv">10</span>, mean, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">acc_roll_mean_20 =</span> <span class="fu">rollapply</span>(acceleration, <span class="dv">20</span>, mean, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">acc_roll_sd_5 =</span> <span class="fu">rollapply</span>(acceleration, <span class="dv">5</span>, sd, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">acc_roll_sd_10 =</span> <span class="fu">rollapply</span>(acceleration, <span class="dv">10</span>, sd, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> track_id</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="trajectory-shape" class="level3">
+<h3 class="anchored" data-anchor-id="trajectory-shape">Trajectory shape</h3>
+<p>In this step, I add a feature that describes the overall shape of the movement path. I compare the straight-line distance between two points (10 steps apart) with the actual distance travelled along the trajectory over the same interval.</p>
+<p>From this I compute sinuosity, which measures how direct or indirect the movement is. A value close to 1 means the movement is quite straight, while higher values indicate more winding paths.</p>
+<p>This feature should help capture differences in movement style between transport modes, since some modes tend to follow more direct routes while others involve more turns and detours.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>full_dataset <span class="ot">&lt;-</span> full_dataset <span class="sc">|&gt;</span> </span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">straight_dist_10 =</span> <span class="fu">as.numeric</span>(<span class="fu">st_distance</span>(<span class="fu">lead</span>(geom, <span class="dv">10</span>), geom, <span class="at">by_element =</span> <span class="cn">TRUE</span>)),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">path_dist_10 =</span> <span class="fu">rollsum</span>(steplength, <span class="dv">10</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">align =</span> <span class="st">"left"</span>),</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sinuosity_10 =</span> path_dist_10 <span class="sc">/</span> straight_dist_10,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> track_id</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="directional-smoothing" class="level3">
+<h3 class="anchored" data-anchor-id="directional-smoothing">Directional smoothing</h3>
+<p>I smooth the turning angle feature by computing a rolling mean over a small window. This helps reduce noise in the raw angle values and gives a more stable representation of direction changes over time.</p>
+<p>The idea is to capture general movement direction patterns rather than point-by-point fluctuations, which can be quite noisy in GPS data.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>full_dataset <span class="ot">&lt;-</span> full_dataset <span class="sc">|&gt;</span> </span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">turning_angle_roll_5 =</span> <span class="fu">rollmean</span>(turning_angle, <span class="dv">5</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">align =</span> <span class="st">"center"</span>),</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> track_id</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="stopping-behaviour" class="level3">
+<h3 class="anchored" data-anchor-id="stopping-behaviour">Stopping behaviour</h3>
+<p>Finally, I add features that describe stopping behaviour. First, I define a simple indicator that marks whether a point is considered a stop, based on whether the speed is below a small threshold.</p>
+<p>After that, I again compute rolling averages of this stop indicator over different window sizes. This helps to capture how often a person is stopping within a recent period of movement.</p>
+<p>These features might be useful because stopping patterns are often quite different between transport modes, for example walking has frequent stops, while trains tend to move more continuously.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>full_dataset <span class="ot">&lt;-</span> full_dataset <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">is_stop =</span> <span class="fu">ifelse</span>(speed <span class="sc">&lt;</span> <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>full_dataset <span class="ot">&lt;-</span> full_dataset <span class="sc">|&gt;</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">stop_roll_5  =</span> <span class="fu">rollapply</span>(is_stop, <span class="dv">5</span>,  mean, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>),</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">stop_roll_10 =</span> <span class="fu">rollapply</span>(is_stop, <span class="dv">10</span>, mean, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>),</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">stop_roll_20 =</span> <span class="fu">rollapply</span>(is_stop, <span class="dv">20</span>, mean, <span class="at">align =</span> <span class="st">"right"</span>, <span class="at">fill =</span> <span class="cn">NA</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="exporting-the-dataset" class="level3">
+<h3 class="anchored" data-anchor-id="exporting-the-dataset">Exporting the dataset</h3>
+<p>After finishing the feature engineering in R, I export the final dataset as a CSV file. I do this so I can continue the machine learning workflow in Python.</p>
+<p>The main reason for switching to Python at this stage is that most of the modelling tools I am using (especially TensorFlow for neural networks, as well as scikit-learn and XGBoost) are more efficient and more native in Python. In addition, I am more familiar with parallel processing and optimisation in Python, which makes it easier to speed up model training and hyperparameter searches.</p>
+<p>This way, R is mainly used for spatial preprocessing and feature engineering, while Python is used for the actual modelling and evaluation.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(full_dataset, <span class="st">"full_dataset_features.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="feature-overview-and-sanity-checks" class="level3">
+<h3 class="anchored" data-anchor-id="feature-overview-and-sanity-checks">Feature overview and sanity checks</h3>
+<p>In this step, I first define the set of features that will be used for modelling. I exclude non-feature columns such as identifiers, timestamps, geometry, and intermediate variables that were only needed during feature construction. This ensures that only meaningful numeric predictors are kept for the machine learning models.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>feature_cols <span class="ot">&lt;-</span> <span class="fu">setdiff</span>(<span class="fu">names</span>(full_dataset), <span class="fu">c</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"user_id"</span>, <span class="st">"track_id"</span>, <span class="st">"datetime"</span>, <span class="st">"geom"</span>, <span class="st">"mode"</span>, <span class="st">"alt"</span>, <span class="st">"data"</span>, <span class="st">"x"</span> , <span class="st">"y"</span>, <span class="st">"dx1"</span>, <span class="st">"dy1"</span>, <span class="st">"dx2"</span>, <span class="st">"dy2"</span>))</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>feature_cols</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "steplength"           "timelag"              "speed"               
+ [4] "acceleration"         "turning_angle"        "speed_roll_mean_2"   
+ [7] "speed_roll_mean_5"    "speed_roll_mean_10"   "speed_roll_mean_20"  
+[10] "speed_roll_mean_50"   "speed_roll_mean_100"  "speed_roll_sd_5"     
+[13] "speed_roll_sd_10"     "speed_roll_sd_20"     "acc_roll_mean_5"     
+[16] "acc_roll_mean_10"     "acc_roll_mean_20"     "acc_roll_sd_5"       
+[19] "acc_roll_sd_10"       "straight_dist_10"     "path_dist_10"        
+[22] "sinuosity_10"         "turning_angle_roll_5" "is_stop"             
+[25] "stop_roll_5"          "stop_roll_10"         "stop_roll_20"        </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(feature_cols)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 27</code></pre>
+</div>
+</div>
+<p>After that, I check how many missing values exist in each feature. This helps me understand whether some features are incomplete or if there are systematic gaps in the data, which is especially common for rolling-window features at the beginning of trajectories.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>na_summary <span class="ot">&lt;-</span> <span class="fu">sapply</span>(full_dataset[feature_cols], <span class="cf">function</span>(x) <span class="fu">sum</span>(<span class="fu">is.na</span>(x)))</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(na_summary, <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    acc_roll_mean_20       acc_roll_sd_10  speed_roll_mean_100 
+              228757               215305               210573 
+    speed_roll_sd_20        acc_roll_sd_5     acc_roll_mean_10 
+              210395               205467               204392 
+    speed_roll_sd_10      speed_roll_sd_5      acc_roll_mean_5 
+              188084               184017               183511 
+turning_angle_roll_5         acceleration         stop_roll_20 
+              157111               140599               130340 
+  speed_roll_mean_50         stop_roll_10        turning_angle 
+              104223                93995                87367 
+         stop_roll_5   speed_roll_mean_20                speed 
+               71200                40413                30133 
+             is_stop         sinuosity_10     straight_dist_10 
+               30133                26488                21270 
+        path_dist_10   speed_roll_mean_10    speed_roll_mean_2 
+               21270                19143                10161 
+   speed_roll_mean_5           steplength              timelag 
+                8509                 2127                 2127 
+                geom 
+                   0 </code></pre>
+</div>
+</div>
+<p>Finally, I visualise the distribution of some features using histograms and boxplots. The histograms give an overview of how each feature is distributed overall, while the boxplots show how these features differ across transportation modes. This is mainly a sanity check to see whether the engineered features actually contain useful signal for classification.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>features_to_plot <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"speed"</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"speed_roll_mean_20"</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"turning_angle"</span>,</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"stop_roll_20"</span>,</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"acc_roll_sd_10"</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>))  <span class="co"># layout</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (f <span class="cf">in</span> features_to_plot) {</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    full_dataset[[f]],</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">"Histogram:"</span>, f),</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">xlab =</span> f,</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">border =</span> <span class="st">"white"</span></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/histplots-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>))</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (f <span class="cf">in</span> features_to_plot) {</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">boxplot</span>(</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    full_dataset[[f]] <span class="sc">~</span> full_dataset<span class="sc">$</span>mode,</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">"Boxplot:"</span>, f),</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">xlab =</span> <span class="st">"Mode"</span>,</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">ylab =</span> f,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="st">"lightgray"</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))  <span class="co"># reset</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/boxplots-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="baseline-reference" class="level2">
+<h2 class="anchored" data-anchor-id="baseline-reference">Baseline reference</h2>
+<section id="simple-weighted-predictor" class="level3">
+<h3 class="anchored" data-anchor-id="simple-weighted-predictor">Simple weighted predictor</h3>
+<p>Before building any predictive models, I first look at the distribution of the target classes in the dataset. This is important because it gives an idea of how imbalanced the problem is.</p>
+<p>The results show that the dataset is not evenly distributed across transportation modes. Walking and bus are the most common classes, while train and subway appear much less frequently. This imbalance is important because it can strongly influence model performance, especially for classes with fewer examples.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># compute class distribution</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>class_probs <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(<span class="fu">table</span>(full_dataset<span class="sc">$</span>mode))</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>class_probs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+       bike         bus         car      subway       train        walk 
+0.221315926 0.284104187 0.121401366 0.050858125 0.008087318 0.314233079 </code></pre>
+</div>
+</div>
+<p>To create a simple baseline model, I implement a weighted random predictor. This model does not use any movement features and instead predicts transportation modes purely based on their observed frequencies in the dataset.</p>
+<p>The idea is to generate predictions by randomly sampling classes according to their overall distribution. This means that more frequent classes (such as walking or bus) are more likely to be predicted, while rare classes (such as train) are predicted less often.</p>
+<p>This baseline is useful because it represents a minimum performance level that any meaningful machine learning model should outperform.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>weighted_predict <span class="ot">&lt;-</span> <span class="cf">function</span>(n, probs, classes) {</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sample</span>(</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    classes,</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> n,</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">replace =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">prob =</span> probs</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>In this step, I separate the testing subset from the full dataset based on the provided split information.</p>
+<p>After that, I extract the class names and their corresponding probabilities from the dataset distribution computed earlier. These probabilities are then used in the weighted random baseline model.</p>
+<p>Finally, I generate baseline predictions for the test set using the weighted random sampling function. A fixed random seed is used to make the results reproducible.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>test_data  <span class="ot">&lt;-</span> full_dataset <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(data <span class="sc">==</span> <span class="st">"testing"</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>classes <span class="ot">&lt;-</span> <span class="fu">names</span>(class_probs)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>probs <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(class_probs)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>y_pred_baseline <span class="ot">&lt;-</span> <span class="fu">weighted_predict</span>(<span class="fu">nrow</span>(test_data), probs, classes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>After generating predictions using the weighted random baseline model, I evaluate its performance on the test set using a confusion matrix.</p>
+<p>The results show that the model achieves an overall accuracy of about 24%. This is expected, since the model does not use any predictive features and only relies on the class distribution in the dataset.</p>
+<p>Each class is predicted roughly in proportion to its frequency, which leads to a relatively uniform but weak performance across all categories. The model performs slightly better on the most common classes (such as walking and bus), but it does not meaningfully distinguish between different transport modes.</p>
+<p>This baseline is therefore mainly useful as a lower bound for comparison with the trained machine learning models.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confusionMatrix</span>(</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">factor</span>(y_pred_baseline, <span class="at">levels =</span> classes),</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">factor</span>(test_data<span class="sc">$</span>mode, <span class="at">levels =</span> classes)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Confusion Matrix and Statistics
+
+          Reference
+Prediction  bike   bus   car subway train  walk
+    bike   13326 17289  8120   3263   710 14997
+    bus    17408 22539 10500   4204   840 19154
+    car     7571  9635  4430   1810   368  8239
+    subway  3141  4119  1817    804   123  3466
+    train    502   664   296    121    28   560
+    walk   19030 25223 11504   4716  1023 21311
+
+Overall Statistics
+                                          
+               Accuracy : 0.2375          
+                 95% CI : (0.2359, 0.2392)
+    No Information Rate : 0.3023          
+    P-Value [Acc &gt; NIR] : 1               
+                                          
+                  Kappa : -6e-04          
+                                          
+ Mcnemar's Test P-Value : &lt;2e-16          
+
+Statistics by Class:
+
+                     Class: bike Class: bus Class: car Class: subway
+Sensitivity               0.2185    0.28362    0.12082      0.053895
+Specificity               0.7802    0.71586    0.87787      0.948914
+Pos Pred Value            0.2309    0.30195    0.13821      0.059688
+Neg Pred Value            0.7677    0.69751    0.86032      0.943404
+Prevalence                0.2320    0.30233    0.13950      0.056755
+Detection Rate            0.0507    0.08575    0.01685      0.003059
+Detection Prevalence      0.2195    0.28398    0.12194      0.051246
+Balanced Accuracy         0.4994    0.49974    0.49935      0.501404
+                     Class: train Class: walk
+Sensitivity             0.0090556     0.31466
+Specificity             0.9917500     0.68484
+Pos Pred Value          0.0128973     0.25736
+Neg Pred Value          0.9882461     0.74220
+Prevalence              0.0117633     0.25766
+Detection Rate          0.0001065     0.08108
+Detection Prevalence    0.0082594     0.31503
+Balanced Accuracy       0.5004028     0.49975</code></pre>
+</div>
+</div>
+</section>
+<section id="machine-learning-modelling" class="level3">
+<h3 class="anchored" data-anchor-id="machine-learning-modelling">Machine Learning modelling</h3>
+<p>Now I switch from R to Python to build and evaluate the actual machine learning models. The main reason for this change is that most of the modelling tools I want to use, especially TensorFlow, scikit-learn, and XGBoost, are more efficient and better integrated in Python.</p>
+<p>In this part of the project, I focus on training different prediction models using the engineered feature set created earlier. I start with classical machine learning models such as Random Forest and XGBoost, and later compare them with the neural network approach.</p>
+<p>The goal here is to evaluate how well different model types can learn transportation modes from the same feature representation, and to compare their performance under the same experimental setup.</p>
+<p>For that I first import the necessary libraries.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> Pipeline</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.compose <span class="im">import</span> ColumnTransformer</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.impute <span class="im">import</span> SimpleImputer</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> LabelEncoder</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> classification_report, confusion_matrix, ConfusionMatrixDisplay, accuracy_score</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.utils.class_weight <span class="im">import</span> compute_class_weight</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tensorflow <span class="im">as</span> tf</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestClassifier</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> xgboost <span class="im">import</span> XGBClassifier</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>I load the .csv file i generated beforehand.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"full_dataset_features.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>In this step, I define the set of features that will be used for training the machine learning models in Python.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>feature_cols <span class="op">=</span> [</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"steplength"</span>, <span class="st">"timelag"</span>, <span class="st">"speed"</span>, <span class="st">"acceleration"</span>, <span class="st">"turning_angle"</span>,</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"speed_roll_mean_2"</span>, <span class="st">"speed_roll_mean_5"</span>, <span class="st">"speed_roll_mean_10"</span>,</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"speed_roll_mean_20"</span>, <span class="st">"speed_roll_mean_50"</span>, <span class="st">"speed_roll_mean_100"</span>,</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"speed_roll_sd_5"</span>, <span class="st">"speed_roll_sd_10"</span>, <span class="st">"speed_roll_sd_20"</span>,</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"acc_roll_mean_5"</span>, <span class="st">"acc_roll_mean_10"</span>, <span class="st">"acc_roll_mean_20"</span>,</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"acc_roll_sd_5"</span>, <span class="st">"acc_roll_sd_10"</span>,</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"straight_dist_10"</span>, <span class="st">"path_dist_10"</span>, <span class="st">"sinuosity_10"</span>,</span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"turning_angle_roll_5"</span>,</span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"is_stop"</span>, <span class="st">"stop_roll_5"</span>, <span class="st">"stop_roll_10"</span>, <span class="st">"stop_roll_20"</span></span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>In this step, I prepare the dataset for the classical machine learning models (Random Forest and XGBoost). I start by splitting the data into training and testing sets based on the predefined split column.</p>
+<p>Next, I select the features. This ensures that both models are trained on the richest representation of the data.</p>
+<p>Before training, I handle missing and infinite values by replacing them with NaN and then imputing them using the mean value of each feature. This is necessary because both Random Forest and XGBoost require complete numeric inputs.</p>
+<p>Finally, I separate the target variable (transportation mode) and encode it into numeric labels using a label encoder. This step is required because scikit-learn models operate on numeric class labels rather than string labels.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># split dataset into training and testing based on predefined column</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>train_df <span class="op">=</span> df[df[<span class="st">"data"</span>] <span class="op">==</span> <span class="st">"training"</span>]</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>test_df  <span class="op">=</span> df[df[<span class="st">"data"</span>] <span class="op">==</span> <span class="st">"testing"</span>]</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="co"># select feature set (set contains all engineered variables)</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>X_train <span class="op">=</span> train_df[feature_cols]</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>X_test  <span class="op">=</span> test_df[feature_cols]</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="co"># target variable</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>y_train <span class="op">=</span> train_df[<span class="st">"mode"</span>]</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>y_test  <span class="op">=</span> test_df[<span class="st">"mode"</span>]</span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a><span class="co"># replace infinite values with NaN (needed for imputation step)</span></span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>train_df <span class="op">=</span> train_df.replace([np.inf, <span class="op">-</span>np.inf], np.nan)</span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>test_df  <span class="op">=</span> test_df.replace([np.inf, <span class="op">-</span>np.inf], np.nan)</span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a><span class="co"># preprocessing pipeline for numeric features</span></span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a>num_pipeline <span class="op">=</span> Pipeline([</span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"imputer"</span>, SimpleImputer(strategy<span class="op">=</span><span class="st">"mean"</span>)),</span>
+<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a><span class="co"># apply preprocessing to selected feature set</span></span>
+<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a>preprocessor <span class="op">=</span> ColumnTransformer([</span>
+<span id="cb30-24"><a href="#cb30-24" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"num"</span>, num_pipeline, <span class="bu">long</span>)</span>
+<span id="cb30-25"><a href="#cb30-25" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-27"><a href="#cb30-27" aria-hidden="true" tabindex="-1"></a><span class="co"># fit preprocessing on training data, transform both train and test</span></span>
+<span id="cb30-28"><a href="#cb30-28" aria-hidden="true" tabindex="-1"></a>X_train <span class="op">=</span> preprocessor.fit_transform(train_df)</span>
+<span id="cb30-29"><a href="#cb30-29" aria-hidden="true" tabindex="-1"></a>X_test  <span class="op">=</span> preprocessor.transform(test_df)</span>
+<span id="cb30-30"><a href="#cb30-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-31"><a href="#cb30-31" aria-hidden="true" tabindex="-1"></a><span class="co"># encode target labels into numeric format</span></span>
+<span id="cb30-32"><a href="#cb30-32" aria-hidden="true" tabindex="-1"></a>le <span class="op">=</span> LabelEncoder()</span>
+<span id="cb30-33"><a href="#cb30-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-34"><a href="#cb30-34" aria-hidden="true" tabindex="-1"></a><span class="co"># fit encoder only on training labels</span></span>
+<span id="cb30-35"><a href="#cb30-35" aria-hidden="true" tabindex="-1"></a>y_train <span class="op">=</span> le.fit_transform(y_train)</span>
+<span id="cb30-36"><a href="#cb30-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-37"><a href="#cb30-37" aria-hidden="true" tabindex="-1"></a><span class="co"># apply same encoding to test labels</span></span>
+<span id="cb30-38"><a href="#cb30-38" aria-hidden="true" tabindex="-1"></a>y_test <span class="op">=</span> le.transform(y_test)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="random-forest-baseline-model" class="level3">
+<h3 class="anchored" data-anchor-id="random-forest-baseline-model">Random Forest baseline model</h3>
+<p>In this step, I train a Random Forest model as one of the main baseline machine learning approaches. The goal is to evaluate how well a classical tree-based method can predict transportation modes using the engineered feature set.</p>
+<p>I use a relatively simple model configuration with 200 trees and default depth settings. The model is also configured with <code>class_weight="balanced"</code> to partially compensate for the strong class imbalance in the dataset.</p>
+<p>After training, the model is used to predict transportation modes for the test set. These predictions are then saved together with the true labels into a CSV file. This allows me to perform all evaluation steps later in R.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>rf <span class="op">=</span> RandomForestClassifier(</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    n_estimators<span class="op">=</span><span class="dv">200</span>,</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    random_state<span class="op">=</span><span class="dv">42</span>,</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>    n_jobs<span class="op">=-</span><span class="dv">1</span>,</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>    class_weight<span class="op">=</span><span class="st">"balanced"</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>rf.fit(X_train, y_train)</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>y_pred <span class="op">=</span> rf.predict(X_test)</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>results_df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"y_true"</span>: y_test,</span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"y_pred"</span>: y_pred</span>
+<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a>results_df.to_csv(<span class="st">"rf_predictions.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Here I train a simple XGBoost model as another baseline for comparison. After fitting the model on the training data, I predict the transportation modes for the test set. As with the other model, I store both the true labels and predictions in a CSV file so that I can evaluate everything later in R.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>xgb <span class="op">=</span> XGBClassifier(</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    n_estimators<span class="op">=</span><span class="dv">200</span>,</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    max_depth<span class="op">=</span><span class="dv">6</span>,</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    learning_rate<span class="op">=</span><span class="fl">0.1</span>,</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    objective<span class="op">=</span><span class="st">"multi:softprob"</span>,</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    num_class<span class="op">=</span><span class="bu">len</span>(le.classes_),</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>    eval_metric<span class="op">=</span><span class="st">"mlogloss"</span>,</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    random_state<span class="op">=</span><span class="dv">42</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>xgb.fit(X_train, y_train)</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>y_pred <span class="op">=</span> xgb.predict(X_test)</span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>results_df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"y_true"</span>: y_test,</span>
+<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"y_pred"</span>: y_pred</span>
+<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-20"><a href="#cb32-20" aria-hidden="true" tabindex="-1"></a>results_df.to_csv(<span class="st">"xgb_predictions.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>I save the mapping between the original class labels (transportation modes) and their encoded numeric values used in the machine learning models.</p>
+<p>First, I create a dictionary that links each class name to its corresponding integer label produced by the <code>LabelEncoder</code>. Since the encoder returns NumPy data types, I convert the values to standard Python integers to ensure compatibility with JSON formatting.</p>
+<p>Finally, I export this mapping as a JSON file. This allows me to reuse the exact same encoding later in R, ensuring that the predicted numeric labels can always be correctly translated back into their original class names.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>label_map <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(le.classes_, le.transform(le.classes_).astype(<span class="bu">int</span>)))</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>label_map <span class="op">=</span> {k: <span class="bu">int</span>(v) <span class="cf">for</span> k, v <span class="kw">in</span> label_map.items()}</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"label_map.json"</span>, <span class="st">"w"</span>) <span class="im">as</span> f:</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    json.dump(label_map, f)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="evaluation" class="level3">
+<h3 class="anchored" data-anchor-id="evaluation">Evaluation</h3>
+<p>I import the prediction results from the Python models back into R.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>rf_results  <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"rf_predictions.csv"</span>)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>xgb_results <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"xgb_predictions.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>I restore the original class labels from the numeric predictions produced by the Python models.</p>
+<p>First, I load the label mapping that was saved during preprocessing in Python. Since the mapping is stored in JSON format, I convert it into a usable R structure and invert it, so that numeric labels can be translated back into their original class names.</p>
+<p>Finally, I apply this inverse mapping to both the true labels and predicted labels for the Random Forest and XGBoost results. This makes it so that all evaluation metrics and visualisations use the original, human-readable class names instead of encoded numbers.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>label_map <span class="ot">&lt;-</span> <span class="fu">fromJSON</span>(<span class="st">"label_map.json"</span>)</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>label_map <span class="ot">&lt;-</span> <span class="fu">unlist</span>(label_map)</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>inv_map <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">names</span>(label_map), label_map)</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>rf_results<span class="sc">$</span>y_true <span class="ot">&lt;-</span> inv_map[<span class="fu">as.character</span>(rf_results<span class="sc">$</span>y_true)]</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>rf_results<span class="sc">$</span>y_pred <span class="ot">&lt;-</span> inv_map[<span class="fu">as.character</span>(rf_results<span class="sc">$</span>y_pred)]</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>xgb_results<span class="sc">$</span>y_true <span class="ot">&lt;-</span> inv_map[<span class="fu">as.character</span>(xgb_results<span class="sc">$</span>y_true)]</span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>xgb_results<span class="sc">$</span>y_pred <span class="ot">&lt;-</span> inv_map[<span class="fu">as.character</span>(xgb_results<span class="sc">$</span>y_pred)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>I evaluate the predictions from both the Random Forest and XGBoost models using confusion matrices. This allows me to compute standard classification metrics such as accuracy, precision, recall, and F1-score.</p>
+<p>First, I generate confusion matrices for both models by comparing the predicted labels with the true labels. From these matrices, I extract overall performance metrics, including accuracy and macro-averaged F1-score, which provide a general view of model performance across all classes.</p>
+<p>In addition to the overall metrics, I also compute class-wise evaluation results. This includes recall, precision, and F1-score for each transportation mode. These metrics are important because they show how well each model performs on individual classes, especially in the presence of class imbalance.</p>
+<p>Finally, I combine all results into two tables: one summarising overall performance and one showing class-wise performance. This makes it easier to directly compare Random Forest and XGBoost in a structured and interpretable way.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>cm_rf <span class="ot">&lt;-</span> <span class="fu">confusionMatrix</span>(</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">factor</span>(rf_results<span class="sc">$</span>y_pred),</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">factor</span>(rf_results<span class="sc">$</span>y_true)</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>cm_xgb <span class="ot">&lt;-</span> <span class="fu">confusionMatrix</span>(</span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">factor</span>(xgb_results<span class="sc">$</span>y_pred),</span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">factor</span>(xgb_results<span class="sc">$</span>y_true)</span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a><span class="co"># overall metrics</span></span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a>acc_rf  <span class="ot">&lt;-</span> cm_rf<span class="sc">$</span>overall[<span class="st">"Accuracy"</span>]</span>
+<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a>acc_xgb <span class="ot">&lt;-</span> cm_xgb<span class="sc">$</span>overall[<span class="st">"Accuracy"</span>]</span>
+<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-15"><a href="#cb36-15" aria-hidden="true" tabindex="-1"></a>f1_rf  <span class="ot">&lt;-</span> <span class="fu">mean</span>(cm_rf<span class="sc">$</span>byClass[, <span class="st">"F1"</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb36-16"><a href="#cb36-16" aria-hidden="true" tabindex="-1"></a>f1_xgb <span class="ot">&lt;-</span> <span class="fu">mean</span>(cm_xgb<span class="sc">$</span>byClass[, <span class="st">"F1"</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb36-17"><a href="#cb36-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-18"><a href="#cb36-18" aria-hidden="true" tabindex="-1"></a><span class="co"># class-wise metrics table</span></span>
+<span id="cb36-19"><a href="#cb36-19" aria-hidden="true" tabindex="-1"></a>classes <span class="ot">&lt;-</span> <span class="fu">rownames</span>(cm_rf<span class="sc">$</span>byClass)</span>
+<span id="cb36-20"><a href="#cb36-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-21"><a href="#cb36-21" aria-hidden="true" tabindex="-1"></a>comparison_table <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb36-22"><a href="#cb36-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">Class =</span> classes,</span>
+<span id="cb36-23"><a href="#cb36-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-24"><a href="#cb36-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">RF_Recall  =</span> cm_rf<span class="sc">$</span>byClass[, <span class="st">"Sensitivity"</span>],</span>
+<span id="cb36-25"><a href="#cb36-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">XGB_Recall =</span> cm_xgb<span class="sc">$</span>byClass[, <span class="st">"Sensitivity"</span>],</span>
+<span id="cb36-26"><a href="#cb36-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-27"><a href="#cb36-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">RF_Precision  =</span> cm_rf<span class="sc">$</span>byClass[, <span class="st">"Pos Pred Value"</span>],</span>
+<span id="cb36-28"><a href="#cb36-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">XGB_Precision =</span> cm_xgb<span class="sc">$</span>byClass[, <span class="st">"Pos Pred Value"</span>],</span>
+<span id="cb36-29"><a href="#cb36-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-30"><a href="#cb36-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">RF_F1  =</span> cm_rf<span class="sc">$</span>byClass[, <span class="st">"F1"</span>],</span>
+<span id="cb36-31"><a href="#cb36-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">XGB_F1 =</span> cm_xgb<span class="sc">$</span>byClass[, <span class="st">"F1"</span>]</span>
+<span id="cb36-32"><a href="#cb36-32" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb36-33"><a href="#cb36-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-34"><a href="#cb36-34" aria-hidden="true" tabindex="-1"></a><span class="co"># summary table (overall performance)</span></span>
+<span id="cb36-35"><a href="#cb36-35" aria-hidden="true" tabindex="-1"></a>results_summary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb36-36"><a href="#cb36-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">Model =</span> <span class="fu">c</span>(<span class="st">"Random Forest"</span>, <span class="st">"XGBoost"</span>),</span>
+<span id="cb36-37"><a href="#cb36-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">Accuracy =</span> <span class="fu">c</span>(acc_rf, acc_xgb),</span>
+<span id="cb36-38"><a href="#cb36-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">Macro_F1 =</span> <span class="fu">c</span>(f1_rf, f1_xgb)</span>
+<span id="cb36-39"><a href="#cb36-39" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb36-40"><a href="#cb36-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-41"><a href="#cb36-41" aria-hidden="true" tabindex="-1"></a><span class="co"># outputs </span></span>
+<span id="cb36-42"><a href="#cb36-42" aria-hidden="true" tabindex="-1"></a>results_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          Model  Accuracy  Macro_F1
+1 Random Forest 0.6553523 0.5971837
+2       XGBoost 0.6578822 0.6106354</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>comparison_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                      Class RF_Recall XGB_Recall RF_Precision XGB_Precision
+Class: bike     Class: bike 0.6999902  0.7032700    0.6539605     0.6473057
+Class: bus       Class: bus 0.6934780  0.6863179    0.6774182     0.6928745
+Class: car       Class: car 0.2941882  0.2645430    0.6265319     0.6685045
+Class: subway Class: subway 0.5768870  0.5807749    0.7220404     0.7276392
+Class: train   Class: train 0.3279431  0.4569858    0.8688946     0.7452532
+Class: walk     Class: walk 0.7981898  0.8227590    0.6291417     0.6221098
+                  RF_F1    XGB_F1
+Class: bike   0.6761929 0.6741283
+Class: bus    0.6853540 0.6895806
+Class: car    0.4003786 0.3790765
+Class: subway 0.6413534 0.6459646
+Class: train  0.4761681 0.5665597
+Class: walk   0.7036550 0.7085023</code></pre>
+</div>
+</div>
+<p>To better understand model performance beyond numerical metrics, I visualise the confusion matrices for both Random Forest and XGBoost. Each confusion matrix shows how often each true transportation mode is correctly or incorrectly predicted by the model. The diagonal cells represent correct predictions, while off-diagonal cells show misclassifications between different classes. By including the raw counts inside each cell, it becomes easier to identify specific patterns of confusion, such as which transportation modes are most often mixed up by the models.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>(cm_rf<span class="sc">$</span>table) <span class="sc">|&gt;</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(Prediction, Reference, <span class="at">fill =</span> Freq)) <span class="sc">+</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>() <span class="sc">+</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> Freq), <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">"white"</span>, <span class="at">high =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Random Forest Confusion Matrix"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>(cm_xgb<span class="sc">$</span>table) <span class="sc">|&gt;</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(Prediction, Reference, <span class="at">fill =</span> Freq)) <span class="sc">+</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>() <span class="sc">+</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> Freq), <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">"white"</span>, <span class="at">high =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"XGBoost Confusion Matrix"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-11-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Both Random Forest and XGBoost achieve very similar overall performance on the test set. Random Forest reaches an accuracy of 0.655, while XGBoost slightly improves this to 0.658. The difference is small, suggesting that both models are already close to the performance limit given the current feature set.</p>
+<p>Looking at the class-wise results, both models perform well on the majority classes such as bike, bus, and walk, which is expected due to their higher representation in the dataset. In contrast, both models struggle more with the car class, which shows relatively low recall in both cases (around 0.26–0.29), indicating that this class is harder to separate from the others based on the current features.</p>
+<p>XGBoost shows some improvements in minority classes. In particular, it performs better on train, where recall increases noticeably compared to Random Forest. This suggests that boosting helps capture patterns in less frequent classes more effectively.</p>
+<p>However, both models show a similar overall confusion structure. The main sources of error are still between similar movement types, especially bus vs walk and car vs bike, which likely share overlapping speed and acceleration patterns.</p>
+<p>Overall, the results suggest that model choice has only a minor effect compared to feature quality. Both models converge to a similar performance level, indicating that the current feature engineering step is the main limiting factor rather than the classifier itself.</p>
+</section>
+</section>
+<section id="neural-network" class="level2">
+<h2 class="anchored" data-anchor-id="neural-network">Neural network</h2>
+<section id="feature-sets-hyperparameter-search-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="feature-sets-hyperparameter-search-workflow">Feature sets + hyperparameter search workflow</h3>
+<p>In this part of the project, I switch to a neural network approach and try to see whether a more flexible model can improve over the tree-based baselines.</p>
+<p>Instead of using one fixed feature set, I define several different feature groups (short, medium, long, mixed, and full). These groups represent different temporal perspectives of movement, from very local dynamics (e.g.&nbsp;short-term speed changes) to more global trajectory behaviour.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 30%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature set</th>
+<th>Description</th>
+<th>Key features</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>short</td>
+<td>Local dynamics (short-term movement + stops)</td>
+<td>speed, acceleration, short rolling stats, stop features</td>
+</tr>
+<tr class="even">
+<td>medium</td>
+<td>Meso-scale behaviour (medium temporal context)</td>
+<td>speed/acceleration rolling means (5–10), variability</td>
+</tr>
+<tr class="odd">
+<td>long</td>
+<td>Trajectory-level behaviour (long-term trends)</td>
+<td>long rolling windows (50–100), aggregated behaviour</td>
+</tr>
+<tr class="even">
+<td>mixed</td>
+<td>Multi-scale fusion of short/medium/long patterns</td>
+<td>combination of all scales + variability features</td>
+</tr>
+<tr class="odd">
+<td>full</td>
+<td>All engineered features combined</td>
+<td>all available engineered features</td>
+</tr>
+</tbody>
+</table>
+<p>For each feature set, I preprocess the data separately using a standard pipeline (imputation + scaling), since neural networks are sensitive to feature scaling and missing values.</p>
+<p>After that, I trainend 30 neural networks per feature set using a random search strategy. For each run, I randomly sample hyperparameters such as: - number of hidden layers and units - dropout rate - learning rate - batch size</p>
+<p>This creates a broad exploration of model architectures without manually tuning each configuration.</p>
+<p>Each model is trained for a fixed number of epochs (n=10) and then evaluated on the test set. The results (accuracy, runtime, and hyperparameters) are logged into a CSV file, which allows me to analyse all experiments later in a structured way.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+   A[Select feature set:
+   - short
+   - medium
+   - long
+   - mixed
+   - full ]
+   A --&gt; B[Preprocess:
+   - Impute NA with mean
+   - Standard scaling]
+
+B --&gt; C[Build model with random hyperparameters:
+- number of hidden layers and units
+- dropout rate
+- learning rate
+- batch size]
+
+C --&gt; D[Train model for 10 epochs]
+
+D --&gt; E[Export results to csv]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="experiment-monitoring-dashboard" class="level3">
+<h3 class="anchored" data-anchor-id="experiment-monitoring-dashboard">Experiment monitoring dashboard</h3>
+<p>To keep track of the neural network experiments, I built a small dashboard that logs and visualises the training progress in real time.</p>
+<p>Since the full hyperparameter search and model training runs on my home server, the dashboard lets me monitor accuracy, runtime, and experiment status without actively staying in the notebook. This made the process much more convenient, because I could let the experiments run in the background and still check whether everything was working as expected.</p>
+<p>In practice, I used this setup so I could just let the models train while doing other things like watching the Formula 1 race on TV, and occasionally check how the results were evolving.</p>
+<p><img src="images/exp_db.png" class="img-fluid" alt="Dashboard screenshot"> ## Final neural network model</p>
+</section>
+<section id="building-and-training-the-model" class="level3">
+<h3 class="anchored" data-anchor-id="building-and-training-the-model">Building and training the model</h3>
+<p>After exploring different feature sets and hyperparameter combinations, I rebuilt the best-performing neural network configuration.</p>
+<p>Across all experiments, the long feature set consistently performed best. In fact, all of the top-performing models were based on this feature set, which focuses on longer-term movement behaviour rather than very local dynamics.</p>
+<p>The model consists of two hidden layers with 146 and 186 units, using ReLU activation functions. To reduce overfitting, I added dropout layers with a rate of 0.2 after each hidden layer. This helps the model generalise better by preventing it from relying too heavily on specific neurons.</p>
+<p>To address the strong class imbalance in the dataset, I compute class weights based on the training data. These weights are then passed to the training process, so that misclassifications of rare classes (such as train) are penalised more strongly than frequent ones (such as walk).</p>
+<p>For optimisation, I use the Adam optimizer with a relatively low learning rate (0.00004). This lower learning rate led to more stable training to counter the instability introduced by the class balance i introduced and continued improvements over more epochs.</p>
+<p>The model is trained for 20 epochs with a batch size of 32. This setup represents a balance between training stability, performance, and computational cost, based on the earlier hyperparameter exploration.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate class weights</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>classes <span class="op">=</span> np.unique(y_train)</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> compute_class_weight(</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>    class_weight<span class="op">=</span><span class="st">"balanced"</span>,</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>    classes<span class="op">=</span>classes,</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span>y_train</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>class_weight <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(classes, weights))</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Build the model</span></span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> tf.keras.Sequential()</span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a>model.add(tf.keras.Input(shape<span class="op">=</span>(X_train.shape[<span class="dv">1</span>],)))</span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a>model.add(tf.keras.layers.Dense(<span class="dv">146</span>, activation<span class="op">=</span><span class="st">"relu"</span>))</span>
+<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a>model.add(tf.keras.layers.Dropout(<span class="fl">0.2</span>))</span>
+<span id="cb42-18"><a href="#cb42-18" aria-hidden="true" tabindex="-1"></a>model.add(tf.keras.layers.Dense(<span class="dv">186</span>, activation<span class="op">=</span><span class="st">"relu"</span>))</span>
+<span id="cb42-19"><a href="#cb42-19" aria-hidden="true" tabindex="-1"></a>model.add(tf.keras.layers.Dropout(<span class="fl">0.2</span>))</span>
+<span id="cb42-20"><a href="#cb42-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-21"><a href="#cb42-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-22"><a href="#cb42-22" aria-hidden="true" tabindex="-1"></a>model.add(tf.keras.layers.Dense(<span class="bu">len</span>(le.classes_), activation<span class="op">=</span><span class="st">"softmax"</span>))</span>
+<span id="cb42-23"><a href="#cb42-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-24"><a href="#cb42-24" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">compile</span>(</span>
+<span id="cb42-25"><a href="#cb42-25" aria-hidden="true" tabindex="-1"></a>    optimizer<span class="op">=</span>tf.keras.optimizers.Adam(<span class="fl">0.00004</span>),</span>
+<span id="cb42-26"><a href="#cb42-26" aria-hidden="true" tabindex="-1"></a>    loss<span class="op">=</span><span class="st">"sparse_categorical_crossentropy"</span>,</span>
+<span id="cb42-27"><a href="#cb42-27" aria-hidden="true" tabindex="-1"></a>    metrics<span class="op">=</span>[<span class="st">"accuracy"</span>]</span>
+<span id="cb42-28"><a href="#cb42-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb42-29"><a href="#cb42-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-30"><a href="#cb42-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Training</span></span>
+<span id="cb42-31"><a href="#cb42-31" aria-hidden="true" tabindex="-1"></a>history <span class="op">=</span> model.fit(</span>
+<span id="cb42-32"><a href="#cb42-32" aria-hidden="true" tabindex="-1"></a>    X_train, y_train,</span>
+<span id="cb42-33"><a href="#cb42-33" aria-hidden="true" tabindex="-1"></a>    <span class="co"># validation_data=(X_val, y_val),</span></span>
+<span id="cb42-34"><a href="#cb42-34" aria-hidden="true" tabindex="-1"></a>    epochs<span class="op">=</span><span class="dv">20</span>,</span>
+<span id="cb42-35"><a href="#cb42-35" aria-hidden="true" tabindex="-1"></a>    batch_size<span class="op">=</span><span class="dv">32</span>,</span>
+<span id="cb42-36"><a href="#cb42-36" aria-hidden="true" tabindex="-1"></a>    verbose<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb42-37"><a href="#cb42-37" aria-hidden="true" tabindex="-1"></a>    class_weight<span class="op">=</span>class_weight</span>
+<span id="cb42-38"><a href="#cb42-38" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Visualising the structure:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+  A[Input Layer (8 Neurons)]
+  A --&gt; B[Hidden Layer 1 (146 Neurons, relu)]
+  B --&gt; C[Dropout (0.2)]
+  C --&gt; D[Hidden Layer 2 (186 Neurons, relu)]
+  D --&gt; E[Dropout (0.2)]
+  E --&gt; F[Output (6 Neurons, softmax)]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="exporting-model-results-and-training-history" class="level3">
+<h3 class="anchored" data-anchor-id="exporting-model-results-and-training-history">Exporting model results and training history</h3>
+<p>After training the final neural network, I export both the training dynamics and the prediction results for further analysis in R.</p>
+<p>First, I convert the training history object into a structured data frame, which contains the loss and accuracy values for each epoch. I also add an explicit epoch index and a model identifier, and save the result as a CSV file. This allows me to later visualise training curves such as loss and accuracy over time.</p>
+<p>Next, I generate predictions on the test set. Since the model outputs class probabilities, I convert these into discrete class labels by selecting the most likely class for each sample. The predicted labels are then stored together with the true labels in a CSV file, which will be used for evaluation alongside the other models.</p>
+<p>Finally, I export the label mapping used during training. This mapping links the original class names to their encoded numeric values, ensuring that predictions can be correctly interpreted and decoded later in R.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Export training history</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>history_df <span class="op">=</span> pd.DataFrame(history.history)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>history_df[<span class="st">"epoch"</span>] <span class="op">=</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(history_df) <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>history_df.to_csv(<span class="st">"nn_training_history.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Predict transport mode</span></span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>y_pred <span class="op">=</span> model.predict(X_test)</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>y_pred_classes <span class="op">=</span> y_pred.argmax(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Export predictions</span></span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>results_df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"y_true"</span>: y_test,</span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"y_pred"</span>: y_pred_classes</span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a>results_df.to_csv(<span class="st">"nn_predictions.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb43-17"><a href="#cb43-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-18"><a href="#cb43-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Export labels</span></span>
+<span id="cb43-19"><a href="#cb43-19" aria-hidden="true" tabindex="-1"></a>label_map <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(le.classes_, le.transform(le.classes_).astype(<span class="bu">int</span>)))</span>
+<span id="cb43-20"><a href="#cb43-20" aria-hidden="true" tabindex="-1"></a>label_map <span class="op">=</span> {k: <span class="bu">int</span>(v) <span class="cf">for</span> k, v <span class="kw">in</span> label_map.items()}</span>
+<span id="cb43-21"><a href="#cb43-21" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"nn_label_map.json"</span>, <span class="st">"w"</span>) <span class="im">as</span> f:</span>
+<span id="cb43-22"><a href="#cb43-22" aria-hidden="true" tabindex="-1"></a>    json.dump(label_map, f)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="inspecting-the-final-results" class="level3">
+<h3 class="anchored" data-anchor-id="inspecting-the-final-results">Inspecting the final results</h3>
+<p>Lets look at the loss and accuracy curves of the training.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>hist <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"nn_training_history.csv"</span>)</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Loss plot</span></span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(</span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>  hist<span class="sc">$</span>epoch, hist<span class="sc">$</span>loss,</span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">"Training Loss"</span>,</span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Epoch"</span>,</span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"Loss"</span></span>
+<span id="cb44-12"><a href="#cb44-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb44-13"><a href="#cb44-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-14"><a href="#cb44-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Accuracy plot</span></span>
+<span id="cb44-15"><a href="#cb44-15" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(</span>
+<span id="cb44-16"><a href="#cb44-16" aria-hidden="true" tabindex="-1"></a>  hist<span class="sc">$</span>epoch, hist<span class="sc">$</span>accuracy,</span>
+<span id="cb44-17"><a href="#cb44-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb44-18"><a href="#cb44-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">"Training Accuracy"</span>,</span>
+<span id="cb44-19"><a href="#cb44-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Epoch"</span>,</span>
+<span id="cb44-20"><a href="#cb44-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"Accuracy"</span></span>
+<span id="cb44-21"><a href="#cb44-21" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))  <span class="co"># reset</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The training curves show a smooth and stable optimisation process, with steadily increasing accuracy and decreasing loss over all epochs. No signs of instability or divergence are observed.</p>
+<p>Importantly, both metrics continue to improve at the final epoch, indicating that the model has not yet fully converged. This suggests that additional training epochs could further improve performance.</p>
+<p>Overall, the results confirm that the chosen learning rate and architecture lead to stable and effective learning behaviour.</p>
+<p>Lets look at the confusion matrix next.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load NN lables</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>nn_results <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"nn_predictions.csv"</span>)</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Map lables to results</span></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>label_map <span class="ot">&lt;-</span> <span class="fu">fromJSON</span>(<span class="st">"nn_label_map.json"</span>)</span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>label_map <span class="ot">&lt;-</span> <span class="fu">unlist</span>(label_map)</span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>inv_map <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">names</span>(label_map), label_map)</span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>nn_results<span class="sc">$</span>y_true <span class="ot">&lt;-</span> inv_map[<span class="fu">as.character</span>(nn_results<span class="sc">$</span>y_true)]</span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>nn_results<span class="sc">$</span>y_pred <span class="ot">&lt;-</span> inv_map[<span class="fu">as.character</span>(nn_results<span class="sc">$</span>y_pred)]</span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a>cm_nn <span class="ot">&lt;-</span> <span class="fu">confusionMatrix</span>(</span>
+<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">factor</span>(nn_results<span class="sc">$</span>y_pred),</span>
+<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">factor</span>(nn_results<span class="sc">$</span>y_true)</span>
+<span id="cb46-16"><a href="#cb46-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb46-17"><a href="#cb46-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-18"><a href="#cb46-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot cm</span></span>
+<span id="cb46-19"><a href="#cb46-19" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>(cm_nn<span class="sc">$</span>table) <span class="sc">|&gt;</span></span>
+<span id="cb46-20"><a href="#cb46-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(Prediction, Reference, <span class="at">fill =</span> Freq)) <span class="sc">+</span></span>
+<span id="cb46-21"><a href="#cb46-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>() <span class="sc">+</span></span>
+<span id="cb46-22"><a href="#cb46-22" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> Freq), <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb46-23"><a href="#cb46-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">"white"</span>, <span class="at">high =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb46-24"><a href="#cb46-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Neural Network Confusion Matrix"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The confusion matrix of the neural network shows a noticeably different prediction pattern compared to the tree-based models.</p>
+<p>Overall, the model is more “aggressive” in its predictions, meaning it assigns certain classes more frequently, even when this leads to more misclassifications.</p>
+<p>A key observation is that the model improves recall for some minority or difficult classes, particularly train, which is now detected much more often than in Random Forest or XGBoost. However, this comes with a clear trade-off: the model also produces more false positives for this class, reducing precision.</p>
+<p>The car class remains challenging, with many samples being misclassified as bus, bike, or walk. This confirms that car trajectories overlap strongly with other fast-moving transport modes and are not easily separable using the current feature set.</p>
+<p>For walk and bike, performance remains relatively strong, although there is more cross-confusion between them and bus compared to the tree-based models.</p>
+<p>Finally lets compare the prediction results of all three models.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract accuracy and F1</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>acc_nn <span class="ot">&lt;-</span> cm_nn<span class="sc">$</span>overall[<span class="st">"Accuracy"</span>]</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>f1_nn  <span class="ot">&lt;-</span> <span class="fu">mean</span>(cm_nn<span class="sc">$</span>byClass[, <span class="st">"F1"</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>results_summary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Model =</span> <span class="fu">c</span>(<span class="st">"Random Forest"</span>, <span class="st">"XGBoost"</span>, <span class="st">"Neural Network"</span>),</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Accuracy =</span> <span class="fu">c</span>(acc_rf, acc_xgb, acc_nn),</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">Macro_F1 =</span> <span class="fu">c</span>(f1_rf, f1_xgb, f1_nn)</span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract classwise results</span></span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a>comparison_table <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">Class =</span> <span class="fu">rownames</span>(cm_rf<span class="sc">$</span>byClass),</span>
+<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-15"><a href="#cb47-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">RF_Recall  =</span> cm_rf<span class="sc">$</span>byClass[, <span class="st">"Sensitivity"</span>],</span>
+<span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">XGB_Recall =</span> cm_xgb<span class="sc">$</span>byClass[, <span class="st">"Sensitivity"</span>],</span>
+<span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">NN_Recall  =</span> cm_nn<span class="sc">$</span>byClass[, <span class="st">"Sensitivity"</span>],</span>
+<span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-19"><a href="#cb47-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">RF_Precision  =</span> cm_rf<span class="sc">$</span>byClass[, <span class="st">"Pos Pred Value"</span>],</span>
+<span id="cb47-20"><a href="#cb47-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">XGB_Precision =</span> cm_xgb<span class="sc">$</span>byClass[, <span class="st">"Pos Pred Value"</span>],</span>
+<span id="cb47-21"><a href="#cb47-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">NN_Precision  =</span> cm_nn<span class="sc">$</span>byClass[, <span class="st">"Pos Pred Value"</span>],</span>
+<span id="cb47-22"><a href="#cb47-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-23"><a href="#cb47-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">RF_F1  =</span> cm_rf<span class="sc">$</span>byClass[, <span class="st">"F1"</span>],</span>
+<span id="cb47-24"><a href="#cb47-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">XGB_F1 =</span> cm_xgb<span class="sc">$</span>byClass[, <span class="st">"F1"</span>],</span>
+<span id="cb47-25"><a href="#cb47-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">NN_F1  =</span> cm_nn<span class="sc">$</span>byClass[, <span class="st">"F1"</span>]</span>
+<span id="cb47-26"><a href="#cb47-26" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb47-27"><a href="#cb47-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-28"><a href="#cb47-28" aria-hidden="true" tabindex="-1"></a>results_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           Model  Accuracy  Macro_F1
+1  Random Forest 0.6553523 0.5971837
+2        XGBoost 0.6578822 0.6106354
+3 Neural Network 0.6151622 0.5572491</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>comparison_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                      Class RF_Recall XGB_Recall NN_Recall RF_Precision
+Class: bike     Class: bike 0.6999902  0.7032700 0.6829512    0.6539605
+Class: bus       Class: bus 0.6934780  0.6863179 0.5428784    0.6774182
+Class: car       Class: car 0.2941882  0.2645430 0.3256061    0.6265319
+Class: subway Class: subway 0.5768870  0.5807749 0.6009519    0.7220404
+Class: train   Class: train 0.3279431  0.4569858 0.6979301    0.8688946
+Class: walk     Class: walk 0.7981898  0.8227590 0.7950596    0.6291417
+              XGB_Precision NN_Precision     RF_F1    XGB_F1     NN_F1
+Class: bike       0.6473057    0.6451788 0.6761929 0.6741283 0.6635279
+Class: bus        0.6928745    0.6999367 0.6853540 0.6895806 0.6114836
+Class: car        0.6685045    0.4828716 0.4003786 0.3790765 0.3889432
+Class: subway     0.7276392    0.5763420 0.6413534 0.6459646 0.5883897
+Class: train      0.7452532    0.2832765 0.4761681 0.5665597 0.4029879
+Class: walk       0.6221098    0.6066037 0.7036550 0.7085023 0.6881626</code></pre>
+</div>
+</div>
+<p>The final results show that the tree-based models (Random Forest and XGBoost) outperform the neural network on this dataset.</p>
+<p>XGBoost achieves the best overall performance with an accuracy of 0.658 and the highest Macro F1-score of 0.611. Random Forest performs very similarly, with only a slightly lower accuracy (0.655) and Macro F1-score (0.597). This indicates that both ensemble tree methods are suited for this type of structured trajectory data.</p>
+<p>The neural network performs a bit worse in comparison, reaching an accuracy of 0.615 and a Macro F1-score of 0.557. While the model is still able to learn meaningful patterns, it does not match the performance of the tree-based approaches. This suggests that, given the current feature engineering setup and dataset size, traditional machine learning models are more effective than the neural network.</p>
+<p>Overall, the results indicate that model complexity alone is not the key factor. Instead, performance is mainly driven by how well the engineered features capture the underlying movement patterns.</p>
+<p>Looking at class-wise metrics provides a more detailed understanding of model behaviour beyond overall accuracy.</p>
+<p>Across all models, the easiest classes to predict are clearly bike, bus, and walk, which consistently show high recall and relatively stable F1-scores. This is expected, as these classes are well represented in the dataset and have more distinct movement patterns.</p>
+<p>The car class remains the most difficult case for all models, with consistently low recall (around 0.26–0.33). Even though precision is relatively high, the models struggle to correctly identify all car-related trajectories, indicating strong overlap with other fast-moving transport modes such as bus and bike.</p>
+<p>The train class shows the largest variation between models. The neural network achieves the highest recall (0.70), significantly outperforming both Random Forest and XGBoost. However, this comes at the cost of lower precision, meaning the model tends to over-predict this class. In contrast, tree-based models are more conservative but miss more true train cases.</p>
+<p>For subway, all models perform relatively similarly, with balanced recall and precision, suggesting that this class has more stable and identifiable movement patterns.</p>
+<p>Overall, the results show that: - Tree-based models (RF, XGB) are more balanced and stable across classes<br>
+- The neural network tends to favour minority or ambiguous classes more aggressively<br>
+- No model fully solves the confusion between similar transport modes (especially car vs bus vs bike)</p>
+<p>This confirms that the main limitation is not the classifier, but the feature overlap between transportation modes.</p>
+</section>
+</section>
+</section>
+<section id="discussion-and-reflection" class="level1">
+<h1>Discussion and Reflection</h1>
+<p>Overall, the results show that all three modelling approaches (Random Forest, XGBoost, and Neural Network) are able to learn meaningful structure from GPS-derived movement features and the all performed clearly better than the random guess model, but with clear and consistent limitations. The best-performing model is XGBoost, closely followed by Random Forest, while the neural network performs slightly worse in terms of both accuracy and macro F1-score. However, the differences between the tree-based models are relatively small, suggesting that performance is largely constrained by the feature representation rather than the choice of algorithm.</p>
+<p>A key outcome of this project is that the engineered movement features are indeed informative, but they are not sufficient to fully separate all transport modes. The strongest and most stable signals come from aggregated movement behaviour (e.g.&nbsp;rolling speed statistics, stop frequency, and trajectory-level patterns), which supports the earlier finding that the long feature set consistently outperformed shorter-scale representations. This indicates that transportation mode classification in this context is fundamentally a problem of temporal context, where short-term point dynamics alone are not enough. This seems consistent with the given task, as a per point model should be harder to implement than a per segment model.</p>
+<p>At the same time, the class-wise evaluation reveals important structural weaknesses. Modes such as walking, biking, and bus are predicted reasonably well across all models, while car remains consistently difficult and shows strong confusion with other fast-moving categories. The train class shows particularly unstable behaviour: it is either under-predicted (tree-based models) or over-predicted (neural network), which reflects both class imbalance and feature overlap with other transport modes.</p>
+<p>The neural network provides an interesting contrast to the tree-based methods. While it achieves lower overall performance, it tends to behave less conservatively and increases recall for minority or difficult classes such as train. This comes at the cost of reduced precision and more widespread misclassification.</p>
+<section id="reflection" class="level2">
+<h2 class="anchored" data-anchor-id="reflection">Reflection</h2>
+<p>During the design of the preprocessing pipeline, I initially struggled with how to conceptually separate raw GPS measurements, trajectory structure, and the final per-point prediction task. In particular, it was unclear whether introducing trajectory grouping and rolling window features would artificially add information beyond what is strictly observed in the data, or whether this would introduce methodological bias. I came to understand that grouping points by trajectory does not add new information, but instead restores the inherent temporal structure of the data, which is essential for meaningful interpretation of movement. Similarly, rolling features should be understood not as injecting external knowledge, but as summarising past observed measurements to reduce noise and capture local movement dynamics. This distinction helped resolve the concern about violating the scientific method, as the critical requirement is not to avoid using structure in the data, but to ensure that no future information or label leakage is introduced during feature construction and model evaluation.</p>
+<p>During this part of the work, I started to reflect on how real-world transport detection systems relate to the simplified setup used in this assignment. A good example is the EasyRide feature in the SBB mobile app, which automatically detects your journey and charges the correct fare without requiring you to select a ticket manually.</p>
+<p>I think that such systems do not rely on explicitly segmented trajectories as used in this dataset,because they do not have the full picture, because the journey is ongoing. So they need to process a continuous stream of GPS observations in real time. In this context, rolling window features and grouping could be seen as a simple way to include information from recent past observations,to help decide the state of movement or the mode the person is in.</p>
+<p>A plausible way EasyRide works in practice is through a combination of real-time classification and temporal smoothing. First, a model likely predicts a transport mode (or mobility state) at regular time intervals based on recent GPS signals such as speed, acceleration, and location context. However, instead of acting on single-point predictions, the system probably aggregates predictions over time using a smoothing mechanism (e.g.&nbsp;majority voting over a time window or a probabilistic state model such as a Hidden Markov Model). This prevents rapid switching between modes and ensures stable trip detection. Also they probably segment the journey after completion. And they have it easier, as they can map points to bus, train or tram lines close by.</p>
+<p>This comparison helped reframe my own pipeline as a simplified version of a streaming classification problem, where per-point predictions approximate an underlying latent mobility state that evolves continuously over time.</p>
+</section>
+<section id="possible-improvements" class="level2">
+<h2 class="anchored" data-anchor-id="possible-improvements">Possible improvements</h2>
+<p>One clear direction for improving the model would be to focus more on features that better separate confusing classes, especially car, bus, and bike. Right now, most features are based purely on movement behaviour (speed, acceleration, and rolling statistics), which already captures a lot of information, but is sometimes not enough to distinguish similar transport modes.</p>
+<p>A natural extension would be to include geospatial context features. For example, the model could benefit from information such as distance to the nearest public transport infrastructure (bus stops, train stations, tram lines), or whether a trajectory is close to known railway lines or highways. This could help reduce ambiguity between modes that have similar movement patterns but occur in different spatial environments (e.g.&nbsp;trains following rail networks vs.&nbsp;buses in road networks).</p>
+<p>In addition, integrating external geodata layers could allow the model to learn stronger spatial constraints. For instance, if a trajectory closely follows a train line, this should increase the probability of the “train” class, even if speed patterns overlap with other fast modes. Similarly, proximity to dense urban road networks or pedestrian areas could help distinguish between car, bike, and walking behaviour.</p>
+<p>Overall, these extensions would shift the model from being purely motion-based to being context-aware, which is likely necessary to significantly improve performance beyond the current level.</p>
+</section>
+<section id="final-interpretation" class="level2">
+<h2 class="anchored" data-anchor-id="final-interpretation">Final interpretation</h2>
+<p>In summary, the results seem to show that transportation mode classification is primarily driven by the quality of temporal movement features rather than model complexity. Tree-based ensemble methods provide the best balance of performance and stability, while neural networks offer more flexible but less consistent behaviour under the same feature representation. The main remaining limitation is not model choice, but the inherent overlap between transport modes in GPS-derived feature space and the strong class imbalance present in the dataset.</p>
+</section>
+<section id="use-of-ai-tools" class="level2">
+<h2 class="anchored" data-anchor-id="use-of-ai-tools">Use of AI tools</h2>
+<p>AI was used throughout the project as a support tool for both coding and writing. On the programming side, it helped with debugging errors, refining code structure, and improving efficiency in the preprocessing and modelling pipeline. It was also useful for clarifying implementation details and ensuring that the workflow remained consistent across R and Python.</p>
+<p>In addition, AI was used to support the writing process. This included improving the clarity and structure of paragraphs, refining grammar, and helping to organise technical explanations in a more readable way. The final content and decisions, however, remained fully based on my own work and interpretation of the results.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -102,6 +102,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#exporting-the-dataset" id="toc-exporting-the-dataset" class="nav-link" data-scroll-target="#exporting-the-dataset">Exporting the dataset</a></li>
   <li><a href="#feature-overview-and-sanity-checks" id="toc-feature-overview-and-sanity-checks" class="nav-link" data-scroll-target="#feature-overview-and-sanity-checks">Feature overview and sanity checks</a></li>
   </ul></li>
+  </ul></li>
+  <li><a href="#transport-mode-detection" id="toc-transport-mode-detection" class="nav-link" data-scroll-target="#transport-mode-detection">Transport mode detection</a>
+  <ul class="collapse">
   <li><a href="#baseline-reference" id="toc-baseline-reference" class="nav-link" data-scroll-target="#baseline-reference">Baseline reference</a>
   <ul class="collapse">
   <li><a href="#simple-weighted-predictor" id="toc-simple-weighted-predictor" class="nav-link" data-scroll-target="#simple-weighted-predictor">Simple weighted predictor</a></li>
@@ -113,6 +116,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#feature-sets-hyperparameter-search-workflow" id="toc-feature-sets-hyperparameter-search-workflow" class="nav-link" data-scroll-target="#feature-sets-hyperparameter-search-workflow">Feature sets + hyperparameter search workflow</a></li>
   <li><a href="#experiment-monitoring-dashboard" id="toc-experiment-monitoring-dashboard" class="nav-link" data-scroll-target="#experiment-monitoring-dashboard">Experiment monitoring dashboard</a></li>
+  </ul></li>
+  <li><a href="#final-neural-network-model" id="toc-final-neural-network-model" class="nav-link" data-scroll-target="#final-neural-network-model">Final neural network model</a>
+  <ul class="collapse">
   <li><a href="#building-and-training-the-model" id="toc-building-and-training-the-model" class="nav-link" data-scroll-target="#building-and-training-the-model">Building and training the model</a></li>
   <li><a href="#exporting-model-results-and-training-history" id="toc-exporting-model-results-and-training-history" class="nav-link" data-scroll-target="#exporting-model-results-and-training-history">Exporting model results and training history</a></li>
   <li><a href="#inspecting-the-final-results" id="toc-inspecting-the-final-results" class="nav-link" data-scroll-target="#inspecting-the-final-results">Inspecting the final results</a></li>
@@ -458,6 +464,9 @@ turning_angle_roll_5         acceleration         stop_roll_20
 </div>
 </section>
 </section>
+</section>
+<section id="transport-mode-detection" class="level1">
+<h1>Transport mode detection</h1>
 <section id="baseline-reference" class="level2">
 <h2 class="anchored" data-anchor-id="baseline-reference">Baseline reference</h2>
 <section id="simple-weighted-predictor" class="level3">
@@ -891,25 +900,18 @@ Class: walk   0.7036550 0.7085023</code></pre>
 <p></p><figure class="figure"><p></p>
 <div>
 <pre class="mermaid mermaid-js">flowchart TD
-   A[Select feature set:
-   - short
-   - medium
-   - long
-   - mixed
-   - full ]
-   A --&gt; B[Preprocess:
-   - Impute NA with mean
-   - Standard scaling]
+  A[Select feature set]
+  A --&gt; B[Preprocess]
 
-B --&gt; C[Build model with random hyperparameters:
-- number of hidden layers and units
-- dropout rate
-- learning rate
-- batch size]
-
-C --&gt; D[Train model for 10 epochs]
-
-D --&gt; E[Export results to csv]
+  B --&gt; C[Build model with random hyperparameters:
+  - number of hidden layers and units
+  - dropout rate
+  - learning rate
+  - batch size]
+  
+  C --&gt; D[Train model for 10 epochs]
+  
+  D --&gt; E[Export results to csv]
 </pre>
 </div>
 <p></p></figure><p></p>
@@ -922,8 +924,16 @@ D --&gt; E[Export results to csv]
 <p>To keep track of the neural network experiments, I built a small dashboard that logs and visualises the training progress in real time.</p>
 <p>Since the full hyperparameter search and model training runs on my home server, the dashboard lets me monitor accuracy, runtime, and experiment status without actively staying in the notebook. This made the process much more convenient, because I could let the experiments run in the background and still check whether everything was working as expected.</p>
 <p>In practice, I used this setup so I could just let the models train while doing other things like watching the Formula 1 race on TV, and occasionally check how the results were evolving.</p>
-<p><img src="images/exp_db.png" class="img-fluid" alt="Dashboard screenshot"> ## Final neural network model</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/exp_db.png" class="img-fluid figure-img"></p>
+<figcaption>Dashboard screenshot</figcaption>
+</figure>
+</div>
 </section>
+</section>
+<section id="final-neural-network-model" class="level2">
+<h2 class="anchored" data-anchor-id="final-neural-network-model">Final neural network model</h2>
 <section id="building-and-training-the-model" class="level3">
 <h3 class="anchored" data-anchor-id="building-and-training-the-model">Building and training the model</h3>
 <p>After exploring different feature sets and hyperparameter combinations, I rebuilt the best-performing neural network configuration.</p>
@@ -979,12 +989,12 @@ D --&gt; E[Export results to csv]
 <p></p><figure class="figure"><p></p>
 <div>
 <pre class="mermaid mermaid-js">flowchart TD
-  A[Input Layer (8 Neurons)]
-  A --&gt; B[Hidden Layer 1 (146 Neurons, relu)]
-  B --&gt; C[Dropout (0.2)]
-  C --&gt; D[Hidden Layer 2 (186 Neurons, relu)]
-  D --&gt; E[Dropout (0.2)]
-  E --&gt; F[Output (6 Neurons, softmax)]
+  A[Input Layer 8 Neurons]
+  A --&gt; B[Hidden Layer 146 Neurons, relu]
+  B --&gt; C[Dropout 0.2]
+  C --&gt; D[Hidden Layer 186 Neurons, relu]
+  D --&gt; E[Dropout 0.2]
+  E --&gt; F[Output 6 Neurons, softmax]
 </pre>
 </div>
 <p></p></figure><p></p>
